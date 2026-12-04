@@ -107,7 +107,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                TO(0),              TO(0), TO(0),
                TO(0),              TO(0), TO(0)),
 
-  [1] = LAYOUT(TO(0), TO(0), TO(0),
+  [1] = LAYOUT(TO(0), TO(0), TO(16),  // key 3: funny layout
                TO(0), TO(0), TO(0),
                TO(0), TO(0), TO(0)),
 
@@ -167,6 +167,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                MACRO_USER_2_PW, MACRO_USER_5_PW, KC_ENTER,
                MACRO_USER_3_PW, KC_NO,           KC_NO),
 
+ [16] = LAYOUT(KC_P1,   KC_P2, KC_NO,
+               KC_BSPC, KC_H,  KC_F,
+               KC_NO,   KC_N,  TO(0)),
+
 };
 
 void eeconfig_init_user(void) {  // EEPROM is getting reset!
@@ -197,6 +201,12 @@ layer_state_t layer_state_set_user(layer_state_t state) {
     rgblight_enable_noeeprom();
     rgblight_mode_noeeprom(1);
     rgblight_sethsv_noeeprom(255, 120, 127);
+    break;
+  case 16:
+    // Bright green, distinct from layer 14's pale green
+    rgblight_enable_noeeprom();
+    rgblight_mode_noeeprom(1);
+    rgblight_sethsv_noeeprom(85, 255, 127);
     break;
   default:
     // White
